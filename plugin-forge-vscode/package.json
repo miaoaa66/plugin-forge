@@ -2,7 +2,7 @@
   "name": "plugin-forge-vscode",
   "displayName": "Plugin Forge",
   "description": "Plugin Forge：多平台插件开发模板的 VSCode 形态，一套 Web 内核嵌入编辑器，默认显示在底部面板，可拖到主侧边栏或辅助侧边栏。",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "publisher": "miaoaa",
   "license": "MIT",
   "icon": "media/logo.png",

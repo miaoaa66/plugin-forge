@@ -5,7 +5,7 @@
   "pluginName": "Plugin Forge",
   "description": "Plugin Forge 多平台插件开发模板：一套 Web 内核，四种形态交付。",
   "author": "miaoaa",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "pluginSetting": {
     "single": true,
     "height": 800

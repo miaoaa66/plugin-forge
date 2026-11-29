@@ -1,6 +1,6 @@
 {
   "name": "plugin-forge-browser",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Plugin Forge 浏览器插件：点击图标在新标签页打开多平台插件内核",
   "scripts": {
