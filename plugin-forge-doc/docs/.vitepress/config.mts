@@ -38,5 +38,17 @@ export default defineConfig({
     lastUpdated: {
       text: '最后更新于',
     },
+    socialLinks: [
+      {
+        icon: 'github',
+        link: 'https://github.com/miaoaa66/plugin-forge',
+        ariaLabel: 'GitHub',
+      },
+      {
+        icon: 'gitee',
+        link: 'https://gitee.com/miaoaa66/plugin-forge',
+        ariaLabel: 'Gitee',
+      },
+    ],
   },
 })
