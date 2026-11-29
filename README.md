@@ -15,7 +15,7 @@
 | 形态 | 目录 | 运行环境 | 打包产物 |
 | --- | --- | --- | --- |
 | Web 应用 | `plugin-forge/` | 浏览器 | `dist/`（静态文件） |
-| 浏览器插件 | `plugin-forge-browser/` | Chrome / Edge（MV3） | `dist/` + `.zip` |
+| 浏览器插件 | `plugin-forge-browser/` | Chrome / Edge / Firefox（MV3） | `dist/` + `.zip`（Chromium）、`dist-firefox/` + `.xpi`（Firefox） |
 | VSCode 插件 | `plugin-forge-vscode/` | VSCode ≥ 1.85 | `.vsix` |
 | uTools 插件 | `plugin-forge-utools/` | uTools ≥ 5.0.0 | `.upxs` |
 
@@ -26,7 +26,7 @@
 ```
 plugin-forge/
 ├── plugin-forge/          # Web 内核（Vue 3 + Vite + Element Plus）
-├── plugin-forge-browser/  # 浏览器插件（Chrome / Edge，MV3）
+├── plugin-forge-browser/  # 浏览器插件（Chrome / Edge / Firefox，MV3）
 ├── plugin-forge-vscode/   # VSCode 插件（扩展外壳 + Webview 内嵌）
 ├── plugin-forge-utools/   # uTools 插件（plugin.json + Web 嵌入）
 ├── plugin-forge-doc/      # 文档站点（VitePress）
@@ -55,10 +55,19 @@ npm run build     # 构建生产版本
 ```bash
 cd plugin-forge-browser
 npm install
-npm run package   # 构建 webview 并打包成 .zip
+npm run package           # 同时产出 Chromium 与 Firefox 两份
+npm run package:chrome    # 只出 Chromium
+npm run package:firefox   # 只出 Firefox
 ```
 
-产物为 `plugin-forge-browser/dist/`（可加载目录）与 `plugin-forge-browser/plugin-forge-browser-<version>.zip`（分发包）。安装方式：`chrome://extensions` 打开「开发者模式」→「加载已解压的扩展程序」→ 选择 `dist/`。
+产物：
+
+- `plugin-forge-browser/dist/` + `plugin-forge-browser-<version>.zip` —— Chrome / Edge
+- `plugin-forge-browser/dist-firefox/` + `plugin-forge-browser-<version>.xpi` —— Firefox
+
+Chromium 安装：`chrome://extensions` 打开「开发者模式」→「加载已解压的扩展程序」→ 选择 `dist/`。
+
+Firefox 安装：`about:debugging#/runtime/this-firefox` →「临时载入附加组件…」→ 选择 `dist-firefox/manifest.json`（重启失效）。正式版 Firefox 强制签名，长期使用需把 xpi 提交 addons.mozilla.org 或 `npx web-ext sign` 签名后安装。发布前记得把 `manifest.firefox.json` 里的 `gecko.id` 占位值改成自己的唯一 ID。
 
 ### VSCode 插件
 
@@ -94,7 +103,7 @@ npm run docs:build     # 构建静态站点（产物 docs/.vitepress/dist/）
 ## 技术栈
 
 - **Web 内核**：Vue 3.5 / Vite 8 / Pinia / Element Plus / Vue Router
-- **浏览器插件**：Chromium MV3（manifest v3 + service worker）
+- **浏览器插件**：WebExtensions MV3（Chromium 用 service worker，Firefox 用事件页）
 - **VSCode 插件**：TypeScript + esbuild（扩展端）/ @vscode/vsce（打包）
 - **uTools 插件**：plugin.json（uTools 清单）+ uTools 开发者工具（v5.0.0+ 打包为加密签名的 `.upxs`；官方未提供命令行打包工具）
 

@@ -29,7 +29,7 @@ features:
 **Plugin Forge** 是一个多平台插件开发模板，用一份 Vue 3 内核同时产出多种平台形态：
 
 - **Web 应用**（`plugin-forge/`）：Vue 3 + Vite + Element Plus 纯前端内核，浏览器直接使用
-- **浏览器插件**（`plugin-forge-browser/`）：Chrome / Edge 扩展，点击图标在新标签页打开内核
+- **浏览器插件**（`plugin-forge-browser/`）：Chrome / Edge / Firefox 扩展，点击图标在新标签页打开内核
 - **VSCode 插件**（`plugin-forge-vscode/`）：把内核嵌入编辑器底部面板 / 侧边栏
 - **uTools 插件**（`plugin-forge-utools/`）：搜索框唤起，独立窗口打开内核
 

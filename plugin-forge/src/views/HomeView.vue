@@ -39,7 +39,7 @@ const forms = [
   {
     name: '浏览器插件',
     pkg: 'plugin-forge-browser/',
-    desc: 'Chrome / Edge 扩展，点击图标在新标签页打开内核。',
+    desc: 'Chrome / Edge / Firefox 扩展，点击图标在新标签页打开内核。',
   },
   {
     name: 'VSCode 插件',
