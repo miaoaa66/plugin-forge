@@ -7,7 +7,8 @@
     "package": "node scripts/package.js",
     "package:chrome": "node scripts/package.js --target=chrome",
     "package:firefox": "node scripts/package.js --target=firefox",
-    "sign:firefox": "npx --yes web-ext@latest sign --source-dir dist-firefox --channel=unlisted"
+    "sign:firefox": "npx --yes web-ext@latest sign --source-dir dist-firefox --channel=unlisted",
+    "sign:firefox:listed": "npx --yes web-ext@latest sign --source-dir dist-firefox --channel=listed"
   },
   "devDependencies": {
     "adm-zip": "^0.5.16"

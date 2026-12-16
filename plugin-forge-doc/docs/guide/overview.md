@@ -24,11 +24,14 @@
 
 ```
 plugin-forge/
-├── plugin-forge/         # Web 应用（Vue 3 + Vite + Element Plus）
+├── plugin-forge/         # Web 内核（Vue 3 + Vite + Element Plus）
 ├── plugin-forge-browser/ # 浏览器插件（Chrome / Edge / Firefox，MV3）
 ├── plugin-forge-vscode/  # VSCode 插件（扩展外壳 + Webview 内嵌）
 ├── plugin-forge-utools/  # uTools 插件（plugin.json + Web 嵌入）
 ├── plugin-forge-doc/     # 文档站点（VitePress）
+├── scripts/              # 仓库级脚本：版本号同步（bump-version.mjs）、一键打包（release.mjs）
+├── package.json          # 仓库级命令入口：bump / bump:check / release
+├── release/              # 打包产物副本（npm run release 生成，git 忽略）
 ├── LICENSE
 └── README.md
 ```
@@ -48,6 +51,16 @@ plugin-forge/
 3. 在 `plugin-forge/src/menu.js` 添加菜单项
 4. 浏览器 / VSCode / uTools 三个插件会自动继承新页面（它们均构建同一份内核）
 
+## 源码与发版文档
+
+- 源码仓库：<https://gitee.com/miaoaa66/plugin-forge>（GitHub 镜像：<https://github.com/miaoaa66/plugin-forge>），问题反馈统一走 [Gitee Issues](https://gitee.com/miaoaa66/plugin-forge/issues)。
+- 本模板不发布预打包的 Release 安装包：克隆后按各形态说明本地打包；在仓库根目录执行 `npm run release` 可一次产出全部形态产物（`release/v<版本>/`）。
+- 版本号统一由仓库根目录 `npm run bump -- <X.Y.Z>` 写入（基准为 `plugin-forge/package.json`）。
+- 维护者文档：
+  - 浏览器插件（打包、安装、上架、回滚）：[plugin-forge-browser/README.md](https://gitee.com/miaoaa66/plugin-forge/blob/master/plugin-forge-browser/README.md)
+  - VSCode 插件（打包与 Marketplace 发布）：[plugin-forge-vscode/README.md](https://gitee.com/miaoaa66/plugin-forge/blob/master/plugin-forge-vscode/README.md)
+  - uTools 插件（`.upxs` 打包与上架）：[plugin-forge-utools/README.md](https://gitee.com/miaoaa66/plugin-forge/blob/master/plugin-forge-utools/README.md)
+
 ## 许可证
 
-MIT
+[MIT](https://gitee.com/miaoaa66/plugin-forge/blob/master/LICENSE)，开源免费，持续更新。

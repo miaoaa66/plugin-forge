@@ -5,6 +5,10 @@
   "version": "1.0.0",
   "publisher": "miaoaa",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://gitee.com/miaoaa66/plugin-forge.git"
+  },
   "icon": "media/logo.png",
   "engines": {
     "vscode": "^1.85.0"
@@ -43,7 +47,7 @@
     "build": "node esbuild.js",
     "sync": "node scripts/sync-webview.js",
     "vscode:prepublish": "npm run sync && npm run build",
-    "package": "npm run vscode:prepublish && vsce package --allow-missing-repository"
+    "package": "npm run vscode:prepublish && vsce package"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

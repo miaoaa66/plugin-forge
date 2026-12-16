@@ -6,6 +6,7 @@
 
 - 完全本地运行，无需网络连接，数据不上传
 - 内置侧边栏布局、暗色主题、主题色切换、菜单搜索、全屏按钮
+- 侧边栏底部显示当前版本号（构建时从 `package.json` 注入）与「意见反馈」入口
 - 内置 VSCode Webview 桥接层（下载 / 文件选择 / 剪贴板 / 全屏降级）
 - 基于 Vue 3 + Vite，响应快速
 
@@ -31,6 +32,10 @@ npm run build      # 构建生产版本
 npm run preview    # 预览生产版本
 npm run lint       # 代码检查并自动修复
 ```
+
+## 部署
+
+`npm run build` 产出的 `dist/` 是纯静态文件（相对路径 + hash 路由），可部署到任意静态托管（Nginx、对象存储、Pages 等），无需服务端。本目录同时是浏览器插件、VSCode 插件、uTools 插件的 Webview 内容来源，其余形态打包时会复用此产物（或在仓库根目录执行 `npm run release` 一次打全）。
 
 ## 项目结构
 
